@@ -25,7 +25,10 @@ app.Use(async (context, next) =>
 });
 
 //middleware 3 custom aded 
-app.UseMiddleware<CustomMiddleware>();
+//app.UseMiddleware<CustomMiddleware>();
+
+//using extension method in middleware 3 same output will get 
+app.UseCustomMiddleware();
 
 app.Run(async (context) => { 
 await context.Response.WriteAsync("Terminal middleware ends\n\n");

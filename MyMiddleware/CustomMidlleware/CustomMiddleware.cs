@@ -10,4 +10,12 @@ namespace MyMiddleware.CustomMidlleware
             await context.Response.WriteAsync("Goodbye from MyMiddleware!\n\n");
         }
     }
+
+    public static class CustomMiddlewareExtensions
+    {
+        public static IApplicationBuilder UseCustomMiddleware(this IApplicationBuilder builder)
+        {
+            return builder.UseMiddleware<CustomMiddleware>();
+        }
+    }
 }
